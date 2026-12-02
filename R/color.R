@@ -8,11 +8,11 @@
 #' @export
 #'
 #' @examples
-#' if(curl::has_internet()){
+#' \dontrun{
 #' get_popular_colors()
 #' }
 get_popular_colors <- function(){
-  req <- httr2::request(colour_url())
+  req <- query_colorhex()
   if(is.null(req))
     return(invisible(NULL))
   req <- httr2::req_url_path_append(
@@ -55,7 +55,7 @@ get_random_color <- function(){
 #' @export
 #'
 #' @examples
-#' if(curl::has_internet()){
+#' \dontrun{
 #' get_color("#470f0f")
 #' }
 get_color <- function(hex){

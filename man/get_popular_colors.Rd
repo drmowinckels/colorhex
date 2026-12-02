@@ -15,7 +15,7 @@ that have been liked by the most users.
 This function will retrieve all of these.
 }
 \examples{
-if(curl::has_internet()){
+\dontrun{
 get_popular_colors()
 }
 }

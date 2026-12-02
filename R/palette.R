@@ -7,7 +7,7 @@
 #' @export
 #'
 #' @examples
-#' if(curl::has_internet()){
+#' \dontrun{
 #' get_latest_palettes()
 #' }
 get_latest_palettes <- function(){
@@ -32,7 +32,7 @@ get_latest_palettes <- function(){
 #' @export
 #'
 #' @examples
-#' if(curl::has_internet()){
+#' \dontrun{
 #' get_popular_palettes()
 #' }
 get_popular_palettes <- function(){
@@ -61,7 +61,7 @@ get_popular_palettes <- function(){
 #' @export
 #'
 #' @examples
-#' if(curl::has_internet()){
+#' \dontrun{
 #' get_palette(103107)
 #'
 #' # Lookup multiple palettes

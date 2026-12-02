@@ -26,10 +26,12 @@ Imports:
     grDevices,
     httr2,
     rvest
-RoxygenNote: 7.2.3
 URL: https://drmowinckels.github.io/colorhex/, https://github.com/drmowinckels/colorhex
 BugReports: https://github.com/drmowinckels/colorhex/issues
 Suggests: 
+    testthat (>= 3.0.0),
     spelling,
     scales
 Language: en-US
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

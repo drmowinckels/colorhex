@@ -6,10 +6,8 @@
 #' @return data.frame with name, id and colours
 #' @export
 #'
-#' @examples
-#' if(curl::has_internet()){
+#' @examplesIf colorhex_available()
 #' get_latest_palettes()
-#' }
 get_latest_palettes <- function(){
   req <- query_colorhex()
   if(is.null(req))
@@ -31,10 +29,8 @@ get_latest_palettes <- function(){
 #' @return data.frame with name, id and colours
 #' @export
 #'
-#' @examples
-#' if(curl::has_internet()){
+#' @examplesIf colorhex_available()
 #' get_popular_palettes()
-#' }
 get_popular_palettes <- function(){
   req <- query_colorhex()
   if(is.null(req))
@@ -60,14 +56,12 @@ get_popular_palettes <- function(){
 #' @return data.frame with palette information
 #' @export
 #'
-#' @examples
-#' if(curl::has_internet()){
+#' @examplesIf colorhex_available()
 #' get_palette(103107)
 #'
 #' # Lookup multiple palettes
 #' id <- c(103161, 103107)
 #' get_palette(id)
-#' }
 get_palette <- function(id){
   x <- lapply(id, get_pal)
   do.call(rbind, x)

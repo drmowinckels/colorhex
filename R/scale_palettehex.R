@@ -16,8 +16,7 @@
 #'
 #' @name scale-palettehex
 #' @return ggplot2-proto
-#' @examples
-#' if(curl::has_internet()){
+#' @examplesIf colorhex_available()
 #' library(ggplot2)
 #'
 #' x <- get_popular_palettes()
@@ -37,7 +36,6 @@
 #' ggplot(mtcars, aes(mpg, disp, colour = factor(cyl))) +
 #'    geom_point() +
 #'    scale_color_palettehex_d(x, 1872)
-#' }
 NULL
 #> NULL
 

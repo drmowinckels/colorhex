@@ -15,7 +15,7 @@ that have been liked by the most users.
 This function will retrieve all of these.
 }
 \examples{
-if(curl::has_internet()){
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 get_popular_colors()
-}
+\dontshow{\}) # examplesIf}
 }

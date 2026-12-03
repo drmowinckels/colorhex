@@ -5,8 +5,9 @@ query_colorhex <- function(){
   }
   req <- httr2::request(colour_url())
   req <- httr2::req_retry(req,
+                          max_tries = 2,
                           backoff = ~ 10,
-                          is_transient = ~ httr2::resp_status(.x) > 400)
+                          is_transient = ~ httr2::resp_status(.x) %in% c(429, 500:599))
   req <- httr2::req_error(req,
                    is_error = function(resp) FALSE,
                    body = error_body)
@@ -32,4 +33,28 @@ status_ok <- function(req){
     return(FALSE)
   }
   TRUE
+}
+
+#' Is color-hex.com reachable?
+#'
+#' Checks whether the color-hex website can currently be reached.
+#' The site intermittently refuses programmatic clients outright, in which
+#' case being online is not enough for the retrieval functions to work.
+#' Used to guard examples and tests.
+#'
+#' @return `TRUE` if the site answers with a non-error status, `FALSE` otherwise
+#' @export
+#'
+#' @examples
+#' colorhex_available()
+colorhex_available <- function(){
+  if(!curl::has_internet())
+    return(FALSE)
+  req <- httr2::request(colour_url())
+  req <- httr2::req_method(req, "HEAD")
+  req <- httr2::req_error(req, is_error = function(resp) FALSE)
+  resp <- try(httr2::req_perform(req), silent = TRUE)
+  if(inherits(resp, "try-error"))
+    return(FALSE)
+  httr2::resp_status(resp) < 400
 }

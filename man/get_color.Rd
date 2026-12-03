@@ -17,7 +17,7 @@ Get color information from www.color-hex.com
 of a hex-color.
 }
 \examples{
-if(curl::has_internet()){
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 get_color("#470f0f")
-}
+\dontshow{\}) # examplesIf}
 }

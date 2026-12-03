@@ -14,7 +14,7 @@ Retrieve the palettes most users have
 checked as favorites from www.color-hex.com
 }
 \examples{
-\dontrun{
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 get_popular_palettes()
-}
+\dontshow{\}) # examplesIf}
 }

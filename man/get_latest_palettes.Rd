@@ -14,7 +14,7 @@ Retrieve the most recently made palettes
 from www.color-hex.com
 }
 \examples{
-\dontrun{
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 get_latest_palettes()
-}
+\dontshow{\}) # examplesIf}
 }

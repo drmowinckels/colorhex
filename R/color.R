@@ -7,10 +7,8 @@
 #' @return character vector of hex colours
 #' @export
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf colorhex_available()
 #' get_popular_colors()
-#' }
 get_popular_colors <- function(){
   req <- query_colorhex()
   if(is.null(req))
@@ -54,10 +52,8 @@ get_random_color <- function(){
 #' @return list of class 'colorhex'
 #' @export
 #'
-#' @examples
-#' \dontrun{
+#' @examplesIf colorhex_available()
 #' get_color("#470f0f")
-#' }
 get_color <- function(hex){
   hex <- fix_hex(hex)
   req <- query_colorhex()

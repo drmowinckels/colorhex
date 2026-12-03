@@ -17,11 +17,11 @@ Get palette information from www.color-hex.com
 based on the palette id (can be found in the url)
 }
 \examples{
-\dontrun{
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 get_palette(103107)
 
 # Lookup multiple palettes
 id <- c(103161, 103107)
 get_palette(id)
-}
+\dontshow{\}) # examplesIf}
 }

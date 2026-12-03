@@ -62,7 +62,7 @@ to create colour scales to be used in ggplot2.
 
 }}
 \examples{
-\dontrun{
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 
 x <- get_color("#008080")
@@ -86,5 +86,5 @@ ggplot(mtcars, aes(mpg, disp, colour = factor(cyl))) +
 ggplot(mtcars, aes(mpg, disp, colour = factor(cyl))) +
    geom_point() +
    scale_color_colorhex_d(x, "shades")
-}
+\dontshow{\}) # examplesIf}
 }

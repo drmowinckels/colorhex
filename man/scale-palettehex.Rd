@@ -61,7 +61,7 @@ can be made for the scale.
 
 }}
 \examples{
-\dontrun{
+\dontshow{if (colorhex_available()) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 
 x <- get_popular_palettes()
@@ -81,5 +81,5 @@ ggplot(mtcars, aes(mpg, disp, colour = factor(cyl))) +
 ggplot(mtcars, aes(mpg, disp, colour = factor(cyl))) +
    geom_point() +
    scale_color_palettehex_d(x, 1872)
-}
+\dontshow{\}) # examplesIf}
 }
